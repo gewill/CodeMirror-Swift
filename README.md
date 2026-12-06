@@ -11,9 +11,9 @@ CodeMirror-Swift wraps [CodeMirror 5.65.21](https://codemirror.net/5/) in a Swif
 
 ## Installation
 
-In Xcode, add `https://github.com/gewill/CodeMirror-Swift.git` as a package dependency, select the `master` branch, and add the `CodeMirror` product to your target. The inherited `1.0.0` tag predates Swift Package Manager support.
+In Xcode, add `https://github.com/gewill/CodeMirror-Swift.git` as a package dependency, choose version `2.0.0` or later within the 2.x series, and add the `CodeMirror` product to your target.
 
-For manual integration, copy [CodeMirrorWebView.swift](Sources/CodeMirror/CodeMirrorWebView.swift) and [CodeMirrorView.bundle](Sources/CodeMirror/CodeMirrorView.bundle) into your target. Include the bundle in Copy Bundle Resources and replace the SwiftPM-specific `Bundle.module` lookup with the bundle that contains the copied resource.
+For manual integration, copy [CodeMirrorWebView.swift](Sources/CodeMirror/CodeMirrorWebView.swift) and [CodeMirrorView.bundle](Sources/CodeMirror/CodeMirrorView.bundle) into your target. Add the bundle to the app target’s Copy Bundle Resources phase.
 
 ## Usage
 

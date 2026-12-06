@@ -70,7 +70,12 @@ public final class CodeMirrorWebView: NativeView {
         configuration.userContentController = userController
         let webView = WKWebView(frame: bounds, configuration: configuration)
         webView.navigationDelegate = self
+        #if os(macOS)
         webView.setValue(false, forKey: "drawsBackground") // Prevent white flick
+        #elseif os(iOS)
+        webView.isOpaque = false
+        webView.backgroundColor = .clear
+        #endif
         return webView
     }()
 
@@ -79,13 +84,13 @@ public final class CodeMirrorWebView: NativeView {
 
     // MARK: Init
 
-    override init(frame frameRect: NSRect) {
+    public override init(frame frameRect: CGRect) {
         super.init(frame: frameRect)
         initWebView()
         configCodeMirror()
     }
 
-    required init?(coder: NSCoder) {
+    public required init?(coder: NSCoder) {
         super.init(coder: coder)
         initWebView()
         configCodeMirror()
@@ -144,7 +149,9 @@ public final class CodeMirrorWebView: NativeView {
 extension CodeMirrorWebView {
 
     private func initWebView() {
+        #if os(macOS)
         webview.allowsMagnification = false
+        #endif
         webview.translatesAutoresizingMaskIntoConstraints = false
         addSubview(webview)
         webview.leadingAnchor.constraint(equalTo: leadingAnchor).isActive = true
@@ -152,15 +159,18 @@ extension CodeMirrorWebView {
         webview.topAnchor.constraint(equalTo: topAnchor).isActive = true
         webview.bottomAnchor.constraint(equalTo: bottomAnchor).isActive = true
 
-        // Load CodeMirror bundle
-        
-        guard let bundlePath = Bundle.module.path(forResource: "CodeMirrorView", ofType: "bundle"),
-            let bundle = Bundle(path: bundlePath),
-            let indexPath = bundle.path(forResource: "index", ofType: "html") else {
-                fatalError("CodeMirrorBundle is missing")
+        #if SWIFT_PACKAGE
+        let hostBundle = Bundle.module
+        #else
+        let hostBundle = Bundle.main
+        #endif
+        guard let bundleURL = hostBundle.url(forResource: "CodeMirrorView", withExtension: "bundle") else {
+            preconditionFailure("CodeMirrorView.bundle is missing")
         }
-        let data = try! Data(contentsOf: URL(fileURLWithPath: indexPath))
-        webview.load(data, mimeType: "text/html", characterEncodingName: "utf-8", baseURL: bundle.resourceURL!)
+        // SwiftPM copies the bundle's macOS directory layout verbatim on iOS.
+        let indexURL = Bundle(url: bundleURL)?.url(forResource: "index", withExtension: "html")
+            ?? bundleURL.appendingPathComponent("Contents/Resources/index.html")
+        webview.loadFileURL(indexURL, allowingReadAccessTo: indexURL.deletingLastPathComponent())
     }
 
     private func configCodeMirror() {
