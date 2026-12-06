@@ -1,0 +1,8 @@
+# Changelog
+
+## 2.0.0
+
+- Install the `CodeMirror` library using a Swift Package Manager version requirement. Version 1.0.0 supported manual integration and predates the package manifest.
+- The bundled editor moves from CodeMirror 5.52.2 to 5.65.21. Language modes and addons load after their dependencies. The four bundled theme stylesheets retain their existing colors.
+- When migrating from 1.0.0, pass a theme name such as `"material"` or `"base16-light"` to `setThemeName(_:)`. Its argument changed from `Bool` to `String`.
+- On iOS, `CodeMirrorWebView` uses UIKit and loads its local editor resources from the packaged bundle. Manual integrations can copy the Swift file and resource bundle into the app target.
