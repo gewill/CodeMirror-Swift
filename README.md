@@ -1,59 +1,36 @@
-<img alt="GitHub" width="80%" src="https://raw.githubusercontent.com/ProxymanApp/CodeMirror-Swift/master/screenshots/logo.png">
+<img alt="CodeMirror-Swift" width="80%" src="screenshots/logo.png">
 
-<img alt="screenshot" src="https://github.com/ProxymanApp/CodeMirror-Swift/blob/master/screenshots/screenshot.png">
+CodeMirror-Swift wraps CodeMirror 5.52.2 in a Swift `WKWebView`. Development continues independently in [gewill/CodeMirror-Swift](https://github.com/gewill/CodeMirror-Swift). The project originated at [ProxymanApp/CodeMirror-Swift](https://github.com/ProxymanApp/CodeMirror-Swift).
 
-<img alt="GitHub" src="https://img.shields.io/github/license/ProxymanApp/CodeMirror-Swift">
+![CodeMirror editor showing syntax-highlighted text](screenshots/screenshot.png)
 
-CodeMirror-Swift is a lightweight wrapper of CodeMirror for macOS and iOS. 
+## Apps that use CodeMirror-Swift
 
-## Features
-- 🍭 Lightweight CodeMirror wrapper (build 5.52.2)
-- ✅ 100% Native Swift 5 and modern WKWebView
-- 👑 Support iOS & macOS
-- 🎧 Built-in addons
-- 🔎 Customizable (Addon, Themes, Modes...)
-- 📕 Dozen built-in themes and syntax highlight modes
-- ⚡️ Ready to go
-
-## Apps that uses CodeMirror-Swift
-
-<img src="https://raw.githubusercontent.com/ProxymanApp/Proxyman/master/screenshots/proxyman_logo.png" alt="Proxyman screenshot" width="50%" height="auto"/>
-
-#### Modern and Delightful HTTP Debugging Proxy for macOS, iOS and Android ⚡️ • 🌎 https://proxyman.io
+- [SwiftyModel](https://apps.apple.com/us/app/swiftymodel/id1594180242?mt=12) uses the editor for JSON input and generated Swift models on macOS.
+- [Proxyman](https://proxyman.com/) is the HTTP debugging app for which the wrapper was originally developed.
 
 ## Installation
 
-### SPM
-The easiest way to use this package is to add `https://github.com/ProxymanApp/CodeMirror-Swift` to your SPM dependency. 
+In Xcode, add `https://github.com/gewill/CodeMirror-Swift.git` as a package dependency, select the `master` branch, and add the `CodeMirror` product to your target. The inherited `1.0.0` tag predates Swift Package Manager support.
 
-### Manually
-1. Manually copy `CodeMirrorWebView.swift` and `CodeMirrorView.bundle` to your project.
-2. Customize to fit your need on `index.html`
-3. Set `mode` and `Content`
+For manual integration, copy [CodeMirrorWebView.swift](Sources/CodeMirror/CodeMirrorWebView.swift) and [CodeMirrorView.bundle](Sources/CodeMirror/CodeMirrorView.bundle) into your target. Include the bundle in Copy Bundle Resources and replace the SwiftPM-specific `Bundle.module` lookup with the bundle that contains the copied resource.
+
+## Usage
+
+To display JSON in a `CodeMirrorWebView`, set its MIME type and content. Select a loaded theme by name.
+
 ```swift
-let url = Bundle.main.url(forResource: "data", withExtension: "json")!
-let content = try! String(contentsOf: url)
 codeMirrorView.setMimeType("application/json")
-codeMirrorView.setContent(content)
+codeMirrorView.setContent(#"{"message": "Hello"}"#)
+codeMirrorView.setThemeName("material")
 ```
 
-## Example
-- Run `./examples/CodeMirror-Swift-Example.xcodeproj`
+The [macOS example project](examples/CodeMirror-Swift-Example/CodeMirror-Swift-Example.xcodeproj) uses the local package.
 
-## How to use addons?
-1. Read [CodeMirror Documentation](https://codemirror.net)
-2. Enable your plugins in `index.html`
+## Addons and themes
 
-## How to add new themes?
-1. Download CodeMirrror themes and put it on the folder `Sources/CodeMirrorView.bundle/Contents/Resources/theme`
-2. Load your theme in `index.html`
-3. Change by using `codeMirrorView.setThemeName("material.css")`
+Enable addons in the bundle’s [index.html](Sources/CodeMirror/CodeMirrorView.bundle/Contents/Resources/index.html). For additional themes, put the stylesheet in the [theme directory](Sources/CodeMirror/CodeMirrorView.bundle/Contents/Resources/theme), load it in `index.html`, and pass the theme name to `setThemeName(_:)`. See the [CodeMirror 5 manual](https://codemirror.net/5/doc/manual.html).
 
-## Credit
-- CodeMirror: https://codemirror.net
-- CodeMirror-minified: https://www.npmjs.com/package/codemirror-minified 
-- Pierre-Olivier Latour: https://github.com/swisspol/CodeMirrorView
+## Credits and license
 
-## License
-
-CodeMirror-Swift is copyright 2020 Proxyman and available under MIT license. See the LICENSE file in the project for more information.
+CodeMirror-Swift was originally developed by [Proxyman](https://proxyman.io) and is distributed under the [MIT License](LICENSE). It uses [CodeMirror](https://codemirror.net/5/) and [codemirror-minified](https://www.npmjs.com/package/codemirror-minified). The original project also credits Pierre-Olivier Latour’s [CodeMirrorView](https://github.com/swisspol/CodeMirrorView).
