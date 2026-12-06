@@ -1,6 +1,6 @@
 <img alt="CodeMirror-Swift" width="80%" src="screenshots/logo.png">
 
-CodeMirror-Swift wraps CodeMirror 5.52.2 in a Swift `WKWebView`. Development continues independently in [gewill/CodeMirror-Swift](https://github.com/gewill/CodeMirror-Swift). The project originated at [ProxymanApp/CodeMirror-Swift](https://github.com/ProxymanApp/CodeMirror-Swift).
+CodeMirror-Swift wraps [CodeMirror 5.65.21](https://codemirror.net/5/) in a Swift `WKWebView`. Development continues independently in [gewill/CodeMirror-Swift](https://github.com/gewill/CodeMirror-Swift). The project originated at [ProxymanApp/CodeMirror-Swift](https://github.com/ProxymanApp/CodeMirror-Swift).
 
 ![CodeMirror editor showing syntax-highlighted text](screenshots/screenshot.png)
 
@@ -33,4 +33,4 @@ Enable addons in the bundle’s [index.html](Sources/CodeMirror/CodeMirrorView.b
 
 ## Credits and license
 
-CodeMirror-Swift was originally developed by [Proxyman](https://proxyman.io) and is distributed under the [MIT License](LICENSE). It uses [CodeMirror](https://codemirror.net/5/) and [codemirror-minified](https://www.npmjs.com/package/codemirror-minified). The original project also credits Pierre-Olivier Latour’s [CodeMirrorView](https://github.com/swisspol/CodeMirrorView).
+CodeMirror-Swift was originally developed by [Proxyman](https://proxyman.io) and is distributed under the [MIT License](LICENSE). The bundled editor, addons, and modes come from the [CodeMirror 5.65.21 npm package](https://www.npmjs.com/package/codemirror/v/5.65.21). The original project also credits Pierre-Olivier Latour’s [CodeMirrorView](https://github.com/swisspol/CodeMirrorView).
