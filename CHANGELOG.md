@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- The corner where the horizontal and vertical scrollbars meet uses the theme's background color. It was always white, which showed as a white square in dark themes such as `material`.
+
 ## 2.0.0
 
 - Install the `CodeMirror` library using a Swift Package Manager version requirement. Version 1.0.0 supported manual integration and predates the package manifest.

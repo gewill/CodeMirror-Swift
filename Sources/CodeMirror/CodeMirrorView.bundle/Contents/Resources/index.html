@@ -168,6 +168,11 @@
       height: 100%;
     }
 
+    /* codemirror.css paints the corner between the scrollbars white; match the theme instead. */
+    .CodeMirror-scrollbar-filler, .CodeMirror-gutter-filler {
+      background-color: inherit;
+    }
+
   </style>
   <body>
     <script>
